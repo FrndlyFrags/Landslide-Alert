@@ -153,11 +153,3 @@ with amber/red reserved for alerts & risk semantics. All values live in
 Colors are also exposed as `R G B` triples (`--c-accent-rgb`, …) so
 Tailwind alpha modifiers like `bg-accent/10` work correctly.
 
-## Deployment
-
-Every push to `main` automatically builds the frontend and deploys it to
-GitHub Pages via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
-it runs `npm ci` + `npm run build` in `/frontend` and publishes `dist/`
-to the `gh-pages` branch (the workflow holds `permissions: contents: write`
-so the `github-actions[bot]` token may push it). Set **Settings → Pages →
-Source: `gh-pages`** once on a fresh repo, then just push to `main`.
