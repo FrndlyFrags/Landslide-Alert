@@ -179,6 +179,7 @@ export default function App() {
                 regionalScore={regionalScore}
                 activeSensorNodes={142}
                 onLogout={handleLogout}
+                copilot={<CopilotCenter rankedSites={rankedSites} />}
               >
                 <Header
                   regionalScore={regionalScore}
@@ -221,11 +222,6 @@ export default function App() {
                     />
                   </motion.div>
                 </main>
-
-                {/* Floating AI Disaster Copilot Action Widget — mounted at the
-                    admin layout level so it never unmounts or resets while
-                    navigating between admin views */}
-                <CopilotCenter rankedSites={rankedSites} />
               </AdminShell>
             </div>
           ) : (

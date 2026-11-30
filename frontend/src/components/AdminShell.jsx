@@ -46,7 +46,7 @@ function Stat({ icon: Icon, label, value, valueStyle, isLive }) {
   );
 }
 
-export default function AdminShell({ rankedSites, regionalScore, activeSensorNodes = 142, onLogout, children }) {
+export default function AdminShell({ rankedSites, regionalScore, activeSensorNodes = 142, onLogout, copilot, children }) {
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   const sites = rankedSites ?? [];
@@ -62,6 +62,7 @@ export default function AdminShell({ rankedSites, regionalScore, activeSensorNod
     <div className="admin-shell flex h-screen overflow-hidden bg-bg text-text selection:bg-accent/25">
       {/* ---------------------- Collapsible left rail ---------------------- */}
       <aside
+        data-rail={isCollapsed ? "collapsed" : "expanded"}
         className={`hidden h-full shrink-0 flex-col border-r border-line bg-bg transition-[width] duration-200 lg:flex ${
           isCollapsed ? "w-14" : "w-56"
         }`}
@@ -115,6 +116,7 @@ export default function AdminShell({ rankedSites, regionalScore, activeSensorNod
 
         {/* Session + collapse */}
         <div className={`border-t border-line py-3 ${isCollapsed ? "px-2" : "px-3"}`}>
+          {copilot}
           {!isCollapsed && (
             <div className="mb-3 flex items-center gap-2 rounded-sm border border-line-soft px-2.5 py-2">
               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ok animate-live-pulse motion-reduce:animate-none" />

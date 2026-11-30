@@ -266,30 +266,28 @@ export default function CopilotCenter({ rankedSites }) {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-40">
-      {/* Floating Action Button (Closed State) */}
+    <>
+      {/* Trigger — flows inside the admin sidebar, above the session block */}
       <AnimatePresence>
         {!isOpen && (
           <motion.button
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0, opacity: 0 }}
-            whileHover={{ scale: 1.06 }}
-            whileTap={{ scale: 0.94 }}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 6 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => setIsOpen(true)}
-            className="group relative flex items-center gap-3 border border-line bg-surface px-3.5 py-3 text-text transition-colors hover:border-faint rounded-lg"
+            className="copilot-trigger flex w-full items-center gap-2.5 rounded-sm bg-accent/10 px-2.5 py-2 text-left transition-colors hover:bg-accent/15"
             aria-label="Open AI Disaster Center"
           >
-            <span className="flex h-8 w-8 items-center justify-center border border-line-soft text-accent">
-              <Bot size={18} />
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center border border-line-soft text-accent">
+              <Bot size={15} />
             </span>
-            <div className="text-left pr-1">
-              <div className="flex items-center gap-1.5 text-xs font-medium text-heading">
-                <span>AI Copilot</span>
-                <Sparkles size={11} className="text-accent" />
-              </div>
-              <p className="text-[10px] text-muted">Alerts, issues &amp; reports</p>
-            </div>
+            <span className="copilot-label flex min-w-0 flex-col leading-tight">
+              <span className="flex items-center gap-1.5 text-[12px] font-medium text-heading">
+                AI Copilot <Sparkles size={11} className="text-accent" />
+              </span>
+              <span className="text-[10px] text-muted">Alerts, issues &amp; reports</span>
+            </span>
           </motion.button>
         )}
       </AnimatePresence>
@@ -297,6 +295,7 @@ export default function CopilotCenter({ rankedSites }) {
       {/* Floating Popover Drawer (Open State) */}
       <AnimatePresence>
         {isOpen && (
+          <div className="fixed bottom-5 right-5 z-40">
           <motion.div
             role="dialog"
             aria-label="AI Disaster Center"
@@ -480,8 +479,9 @@ export default function CopilotCenter({ rankedSites }) {
               </div>
             )}
           </motion.div>
+          </div>
         )}
       </AnimatePresence>
-    </div>
+    </>
   );
 }

@@ -8,19 +8,18 @@
 
 /**
  * Calculates a smooth color transition from green (0% risk) to red (100% risk).
- * Same hue interpolation as before, desaturated to sit inside the muted
- * charcoal palette instead of glowing neon.
- * 0%   = sage green      (hsl 145)
- * 50%  = ochre amber     (hsl ~72)
- * 100% = clay red        (hsl 0)
+ * Same hue interpolation, retargeted to the bright hazard palette:
+ * 0%   = emerald (hsl ~142)
+ * 50%  = amber   (hsl ~50)
+ * 100% = signal red (hsl 0)
  */
 export function getRiskColor(percent) {
   const p = Math.max(0, Math.min(100, percent));
 
-  // Interpolate Hue from 145 (Green) to 0 (Red)
-  const hue = Math.round(145 * (1 - p / 100));
-  const saturation = 42;
-  const lightness = 58;
+  // Interpolate Hue from 142 (Green) to 0 (Red)
+  const hue = Math.round(142 * (1 - p / 100));
+  const saturation = 70;
+  const lightness = 55;
 
   return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
 }
@@ -33,17 +32,17 @@ export function getRiskColorRgba(percent, opacity = 0.2) {
   let r, g, b;
 
   if (p < 50) {
-    // Sage (111, 169, 138) to ochre (201, 155, 92)
+    // Emerald (34,197,94) to amber (234,179,8)
     const factor = p / 50;
-    r = Math.round(111 + (201 - 111) * factor);
-    g = Math.round(169 + (155 - 169) * factor);
-    b = Math.round(138 + (92 - 138) * factor);
+    r = Math.round(34 + (234 - 34) * factor);
+    g = Math.round(197 + (179 - 197) * factor);
+    b = Math.round(94 + (8 - 94) * factor);
   } else {
-    // Ochre (201, 155, 92) to clay red (201, 112, 107)
+    // Amber (234,179,8) to signal red (239,68,68)
     const factor = (p - 50) / 50;
-    r = Math.round(201 + (201 - 201) * factor);
-    g = Math.round(155 + (112 - 155) * factor);
-    b = Math.round(92 + (107 - 92) * factor);
+    r = Math.round(234 + (239 - 234) * factor);
+    g = Math.round(179 + (68 - 179) * factor);
+    b = Math.round(8 + (68 - 8) * factor);
   }
 
   return `rgba(${r}, ${g}, ${b}, ${opacity})`;
@@ -62,7 +61,7 @@ export function getRainStatus(rainfall24h = 0, rainfallNext6h = 0) {
       label: "Heavy Rain",
       detail: `${currentEstRate} mm/h`,
       icon: "🌧️",
-      badgeColor: "#c9706b",
+      badgeColor: "#EF4444",
       bgClass: "border border-critical/40 bg-critical/10 text-critical",
     };
   } else if (currentEstRate > 2.0 || rainfall24h > 30) {
@@ -71,7 +70,7 @@ export function getRainStatus(rainfall24h = 0, rainfallNext6h = 0) {
       label: "Moderate Rain",
       detail: `${currentEstRate} mm/h`,
       icon: "🌧️",
-      badgeColor: "#d4a04a",
+      badgeColor: "#EAB308",
       bgClass: "border border-alert-amber/40 bg-alert-amber/10 text-alert-amber",
     };
   } else if (currentEstRate > 0.3 || rainfall24h > 5) {
@@ -80,7 +79,7 @@ export function getRainStatus(rainfall24h = 0, rainfallNext6h = 0) {
       label: "Light Rain",
       detail: `${currentEstRate} mm/h`,
       icon: "🌦️",
-      badgeColor: "#6db3cc",
+      badgeColor: "#38BDF8",
       bgClass: "border border-cool/40 bg-cool/10 text-cool",
     };
   } else {
@@ -89,7 +88,7 @@ export function getRainStatus(rainfall24h = 0, rainfallNext6h = 0) {
       label: "No Active Rain",
       detail: "Dry conditions",
       icon: "🌤️",
-      badgeColor: "#6fa98a",
+      badgeColor: "#22C55E",
       bgClass: "border border-line bg-surface/40 text-muted",
     };
   }

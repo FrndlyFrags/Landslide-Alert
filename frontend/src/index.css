@@ -92,6 +92,9 @@ h1, h2, h3, h4, h5 {
    ======================================================================= */
 .admin-shell { font-family: var(--font-body); }
 
+/* Copilot trigger inside the left rail — hide label when rail is collapsed */
+.admin-shell aside[data-rail="collapsed"] .copilot-label { display: none; }
+
 /* Hairline panels — flat surface cut from paper-2, rule edge */
 .admin-shell .panel-card {
   background: var(--c-surface);
