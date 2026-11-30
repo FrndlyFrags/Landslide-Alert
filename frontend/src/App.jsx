@@ -157,6 +157,13 @@ export default function App() {
     setViewMode("landing");
   }
 
+  function handleLogout() {
+    localStorage.removeItem("ner_view_mode");
+    localStorage.removeItem("ner_is_admin");
+    setIsAdminAuthenticated(false);
+    setViewMode("landing");
+  }
+
   return (
     <div className="relative min-h-screen bg-bg text-text selection:bg-accent/25">
       <AnimatePresence>{isBooting && <BootSequence />}</AnimatePresence>
@@ -171,6 +178,7 @@ export default function App() {
                 rankedSites={rankedSites}
                 regionalScore={regionalScore}
                 activeSensorNodes={142}
+                onLogout={handleLogout}
               >
                 <Header
                   regionalScore={regionalScore}

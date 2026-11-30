@@ -9,7 +9,7 @@
 import { useState } from "react";
 import {
   LayoutDashboard, List, TrafficCone, PanelLeftClose, PanelLeftOpen,
-  Radar, ShieldAlert, MapPin, Radio, TrendingUp,
+  Radar, ShieldAlert, MapPin, Radio, TrendingUp, LogOut,
 } from "lucide-react";
 import { getRiskColor } from "../utils/colorUtils";
 
@@ -46,7 +46,7 @@ function Stat({ icon: Icon, label, value, valueStyle, isLive }) {
   );
 }
 
-export default function AdminShell({ rankedSites, regionalScore, activeSensorNodes = 142, children }) {
+export default function AdminShell({ rankedSites, regionalScore, activeSensorNodes = 142, onLogout, children }) {
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   const sites = rankedSites ?? [];
@@ -126,6 +126,17 @@ export default function AdminShell({ rankedSites, regionalScore, activeSensorNod
               </span>
             </div>
           )}
+          <button
+            onClick={onLogout}
+            title={isCollapsed ? "Log out" : undefined}
+            className={`flex w-full items-center rounded-sm py-2 text-[11.5px] text-faint transition-colors hover:bg-surface hover:text-text ${
+              isCollapsed ? "justify-center px-0" : "gap-2.5 px-2.5"
+            }`}
+          >
+            <LogOut size={14} />
+            {!isCollapsed && <span>Log out</span>}
+          </button>
+
           <button
             onClick={() => setIsCollapsed((current) => !current)}
             title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
