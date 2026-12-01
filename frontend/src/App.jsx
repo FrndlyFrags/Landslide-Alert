@@ -17,6 +17,7 @@ import TerrainEscapeModal from "./components/TerrainEscapeModal";
 import LandingPage from "./components/LandingPage";
 import AuthModal from "./components/AuthModal";
 import AdminShell from "./components/AdminShell";
+import ErrorBoundary from "./components/ErrorBoundary";
 import { buildRankedSiteList, buildRankedSiteListLive, calculateRegionalScore } from "./data/mockData";
 
 const BOOT_SEQUENCE_STEPS = [
@@ -165,18 +166,19 @@ export default function App() {
   }
 
   return (
-    <div className="relative min-h-screen bg-bg text-text selection:bg-accent/25">
-      <AnimatePresence>{isBooting && <BootSequence />}</AnimatePresence>
+    <ErrorBoundary key={viewMode}>
+      <div className="relative min-h-screen bg-bg text-text selection:bg-accent/25">
+        <AnimatePresence>{isBooting && <BootSequence />}</AnimatePresence>
 
-      {!isBooting && (
-        <>
-          {viewMode === "dashboard" && isAdminAuthenticated ? (
-            <div className="relative flex h-screen flex-col overflow-hidden">
-              {/* Admin-only layout chrome (sidebar + stat strip). All dashboard
-                  state, handlers and data flow below are exactly as before. */}
-              <AdminShell
-                rankedSites={rankedSites}
-                regionalScore={regionalScore}
+        {!isBooting && (
+          <>
+            {viewMode === "dashboard" && isAdminAuthenticated ? (
+              <div className="relative flex h-screen flex-col overflow-hidden">
+                {/* Admin-only layout chrome (sidebar + stat strip). All dashboard
+                    state, handlers and data flow below are exactly as before. */}
+                <AdminShell
+                  rankedSites={rankedSites}
+                  regionalScore={regionalScore}
                 activeSensorNodes={142}
                 onLogout={handleLogout}
                 copilot={<CopilotCenter rankedSites={rankedSites} />}
@@ -193,6 +195,7 @@ export default function App() {
 
                 {/* Main Command Dashboard — Expanded Full Screen Width Map */}
                 <main id="shell-overview" className="flex flex-1 min-h-0 overflow-hidden">
+                  {/* Desktop left rail — hidden on mobile so map gets full width */}
                   <motion.div
                     initial={{ opacity: 0, x: -12 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -252,6 +255,7 @@ export default function App() {
           <TerrainEscapeModal site={terrainViewSite} onClose={() => setTerrainViewSite(null)} />
         )}
       </AnimatePresence>
-    </div>
+      </div>
+    </ErrorBoundary>
   );
 }

@@ -18,7 +18,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Mountain, CloudRain, Droplets, Satellite as SatelliteIcon,
-  Route, Box, Loader2, Play, Pause, Sun, Moon, MapPin, Lock as LockIcon, Unlock, Camera, TrafficCone, AlertTriangle,
+  Route, Box, Loader2, Play, Pause, Sun, Moon, MapPin, Lock as LockIcon, Unlock, Camera, TrafficCone, AlertTriangle, ChevronDown,
 } from "lucide-react";
 import { getRiskColor, getRiskColorRgba, getRainStatus } from "../utils/colorUtils";
 import { FieldPhotoModal } from "./FieldIntelligencePanel";
@@ -30,6 +30,8 @@ const MAP_LAYERS = [
   { id: "displacement", label: "Displacement Heatmap", icon: SatelliteIcon },
   { id: "roads", label: "Road Status", icon: Route },
 ];
+
+const MAP_LAYER_MIN_HEIGHT = 36; // Minimum touch target height for map layer buttons
 
 const ALTERNATE_ROUTES = {
   "NER-003": "Detour via Melli - Jorethang bypass road (adds ~45 min)",
@@ -84,6 +86,7 @@ export default function DigitalTwinMap({
   const [isDaylight, setIsDaylight] = useState(false);
   const [isMapUnlocked, setIsMapUnlocked] = useState(true); // Default free zoom & pan active
   const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
+  const [showMobileRankings, setShowMobileRankings] = useState(false);
 
   const showElevation = activeLayers.includes("elevation");
   const showRainfall = activeLayers.includes("rainfall");
@@ -263,12 +266,6 @@ export default function DigitalTwinMap({
     const dotLayerId = "native-site-dots-main";
     const rainSymbolLayerId = "native-site-rain-icon";
 
-    // Clean up old layers if re-rendering
-    [rainSymbolLayerId, dotLayerId, ringLayerId, glowLayerId].forEach((id) => {
-      if (map.getLayer(id)) map.removeLayer(id);
-    });
-    if (map.getSource(srcId)) map.removeSource(srcId);
-
     const geojsonFeatures = rankedSites.map((site) => {
       const riskPercent = site.risk.failureProbabilityPercent;
       const color = getRiskColor(riskPercent);
@@ -292,69 +289,111 @@ export default function DigitalTwinMap({
       };
     });
 
-    map.addSource(srcId, {
-      type: "geojson",
-      data: { type: "FeatureCollection", features: geojsonFeatures },
-    });
+    const geojsonData = { type: "FeatureCollection", features: geojsonFeatures };
 
-    // 1. Soft glowing aura behind dot
-    map.addLayer({
-      id: glowLayerId,
-      type: "circle",
-      source: srcId,
-      paint: {
-        "circle-color": ["get", "color"],
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 12, 12, 22],
-        "circle-opacity": 0.35,
-        "circle-blur": 0.8,
-      },
-    });
+    // Initial setup - only runs once when srcId doesn't exist
+    if (!map.getSource(srcId)) {
+      map.addSource(srcId, {
+        type: "geojson",
+        data: geojsonData,
+      });
 
-    // 2. Soil Saturation Ring (if soil layer is active)
-    if (showSoil) {
+      // 1. Soft glowing aura behind dot
       map.addLayer({
-        id: ringLayerId,
+        id: glowLayerId,
         type: "circle",
         source: srcId,
         paint: {
-          "circle-color": "transparent",
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 10, 12, 16],
-          "circle-stroke-width": 2,
-          "circle-stroke-color": "var(--c-cool)",
-          "circle-stroke-opacity": 0.8,
+          "circle-color": ["get", "color"],
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 12, 12, 22],
+          "circle-opacity": 0.35,
+          "circle-blur": 0.8,
         },
       });
-    }
 
-    // 3. Native Solid Dot Layer (WebGL rendered — 100% locked to earth!)
-    map.addLayer({
-      id: dotLayerId,
-      type: "circle",
-      source: srcId,
-      paint: {
-        "circle-color": ["get", "color"],
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 6, 12, 10],
-        "circle-stroke-width": 2.5,
-        "circle-stroke-color": "#ffffff",
-      },
-    });
+      // 2. Soil Saturation Ring (if soil layer is active)
+      if (showSoil) {
+        map.addLayer({
+          id: ringLayerId,
+          type: "circle",
+          source: srcId,
+          paint: {
+            "circle-color": "transparent",
+            "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 10, 12, 16],
+            "circle-stroke-width": 2,
+            "circle-stroke-color": "var(--c-cool)",
+            "circle-stroke-opacity": 0.8,
+          },
+        });
+      }
 
-    // 4. Cloud symbol layer when Rainfall Overlay is active
-    if (showRainfall) {
+      // 3. Native Solid Dot Layer (WebGL rendered — 100% locked to earth!)
       map.addLayer({
-        id: rainSymbolLayerId,
-        type: "symbol",
+        id: dotLayerId,
+        type: "circle",
         source: srcId,
-        layout: {
-          "text-field": ["case", ["get", "isRaining"], ["get", "rainIcon"], "☁️"],
-          "text-size": ["interpolate", ["linear"], ["zoom"], 4, 14, 12, 22],
-          "text-offset": [0, -1.4],
-          "text-allow-overlap": true,
+        paint: {
+          "circle-color": ["get", "color"],
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 6, 12, 10],
+          "circle-stroke-width": 2.5,
+          "circle-stroke-color": "#ffffff",
         },
       });
+
+      // 4. Cloud symbol layer when Rainfall Overlay is active
+      if (showRainfall) {
+        map.addLayer({
+          id: rainSymbolLayerId,
+          type: "symbol",
+          source: srcId,
+          layout: {
+            "text-field": ["case", ["get", "isRaining"], ["get", "rainIcon"], "☁️"],
+            "text-size": ["interpolate", ["linear"], ["zoom"], 4, 14, 12, 22],
+            "text-offset": [0, -1.4],
+            "text-allow-overlap": true,
+          },
+        });
+      }
+    } else {
+      // Update existing source data efficiently instead of removing/re-adding
+      map.getSource(srcId).setData(geojsonData);
+
+      // Conditionally add/remove optional layers based on showSoil/showRainfall
+      if (showSoil && !map.getLayer(ringLayerId)) {
+        map.addLayer({
+          id: ringLayerId,
+          type: "circle",
+          source: srcId,
+          paint: {
+            "circle-color": "transparent",
+            "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 10, 12, 16],
+            "circle-stroke-width": 2,
+            "circle-stroke-color": "var(--c-cool)",
+            "circle-stroke-opacity": 0.8,
+          },
+        });
+      } else if (!showSoil && map.getLayer(ringLayerId)) {
+        map.removeLayer(ringLayerId);
+      }
+
+      if (showRainfall && !map.getLayer(rainSymbolLayerId)) {
+        map.addLayer({
+          id: rainSymbolLayerId,
+          type: "symbol",
+          source: srcId,
+          layout: {
+            "text-field": ["case", ["get", "isRaining"], ["get", "rainIcon"], "☁️"],
+            "text-size": ["interpolate", ["linear"], ["zoom"], 4, 14, 12, 22],
+            "text-offset": [0, -1.4],
+            "text-allow-overlap": true,
+          },
+        });
+      } else if (!showRainfall && map.getLayer(rainSymbolLayerId)) {
+        map.removeLayer(rainSymbolLayerId);
+      }
     }
 
-    // 4. Click event listener on WebGL dots
+    // 5. Click event listener on WebGL dots
     const handleClick = (e) => {
       if (e.features && e.features.length > 0) {
         const siteId = e.features[0].properties.siteId;
@@ -402,10 +441,6 @@ export default function DigitalTwinMap({
     map.on("mouseleave", dotLayerId, handleMouseLeave);
 
     return () => {
-      // On unmount, React runs this cleanup AFTER the map-init effect's
-      // cleanup has already destroyed the map (cleanups run in declaration
-      // order). Calling getLayer() on a destroyed map throws and blanks the
-      // whole app, so skip cleanup when the map is already gone.
       if (mapRef.current !== map) return;
       try {
         if (map.getLayer(dotLayerId)) {
@@ -475,7 +510,7 @@ export default function DigitalTwinMap({
               <button
                 key={layer.id}
                 onClick={() => onToggleLayer(layer.id)}
-                className={`flex items-center gap-1.5 rounded-sm border px-3 py-1 text-[11px] transition-colors ${
+                className={`flex min-h-[36px] items-center gap-1.5 rounded-sm border px-3 py-1 text-[11px] transition-colors ${
                   isActive
                     ? "border-cool/50 bg-cool/10 text-cool"
                     : "border-line text-muted hover:border-faint hover:text-text"
@@ -493,7 +528,7 @@ export default function DigitalTwinMap({
           {/* Field Photo Report Modal Trigger Button */}
           <button
             onClick={() => setIsPhotoModalOpen(true)}
-            className="flex items-center gap-1.5 rounded-sm border border-cool/50 bg-cool/10 px-3 py-1 text-[11px] font-medium text-cool hover:bg-cool/20 transition-colors"
+            className="flex min-h-[36px] items-center gap-1.5 rounded-sm border border-cool/50 bg-cool/10 px-3 py-1 text-[11px] font-medium text-cool hover:bg-cool/20 transition-colors"
             title="Upload slope crack photo for AI analysis"
           >
             <Camera size={13} />
@@ -503,7 +538,7 @@ export default function DigitalTwinMap({
           {/* Map Lock / Unlock Toggle */}
           <button
             onClick={() => setIsMapUnlocked((prev) => !prev)}
-            className={`flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+            className={`flex min-h-[36px] items-center gap-1.5 rounded-sm border px-2.5 py-1 text-[11px] font-medium transition-colors ${
               isMapUnlocked
                 ? "border-cool/50 bg-cool/10 text-cool"
                 : "border-line bg-surface/80 text-muted hover:border-faint"
@@ -516,7 +551,7 @@ export default function DigitalTwinMap({
 
           {/* Quick Location Jump Select */}
           {rankedSites && (
-            <div className="relative flex items-center gap-1.5 rounded-sm border border-line bg-surface/80 px-2 py-1 text-[11px] text-text">
+            <div className="relative flex min-h-[36px] items-center gap-1.5 rounded-sm border border-line bg-surface/80 px-2 py-1 text-[11px] text-text">
               <MapPin size={12} className="text-cool shrink-0" />
               <select
                 value={selectedSite?.siteId || ""}
@@ -535,7 +570,7 @@ export default function DigitalTwinMap({
           {/* 3D Drone Patrol Orbit Button */}
           <button
             onClick={() => setIsDroneOrbiting((prev) => !prev)}
-            className={`flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+            className={`flex min-h-[36px] items-center gap-1.5 rounded-sm border px-2.5 py-1 text-[11px] font-medium transition-colors ${
               isDroneOrbiting
                 ? "border-accent/60 bg-accent/10 text-accent"
                 : "border-line bg-surface/80 text-muted hover:border-faint hover:text-text"
@@ -549,7 +584,7 @@ export default function DigitalTwinMap({
           {/* Day / Night lighting toggle */}
           <button
             onClick={() => setIsDaylight((prev) => !prev)}
-            className="flex items-center gap-1 rounded-sm border border-line bg-surface/80 px-2 py-1 text-[11px] text-muted hover:border-faint hover:text-text transition-colors"
+            className="flex min-h-[36px] items-center gap-1 rounded-sm border border-line bg-surface/80 px-2 py-1 text-[11px] text-muted hover:border-faint hover:text-text transition-colors"
             title="Toggle Tactical Day/Night sky lighting"
           >
             {isDaylight ? <Sun size={12} className="text-accent" /> : <Moon size={12} className="text-cool" />}
@@ -557,9 +592,9 @@ export default function DigitalTwinMap({
         </div>
       </div>
 
-      <div className="flex flex-1 min-h-0">
-        {/* Map canvas */}
-        <div className="relative flex-1 overflow-hidden">
+      <div className="flex min-h-0">
+        {/* Map canvas — always visible; takes full width on mobile */}
+        <div className="relative flex min-w-0 overflow-hidden" style={{ flexGrow: 1 }}>
           <div ref={mapContainerRef} className="h-full w-full" />
 
           {!isMapReady && (
@@ -612,7 +647,8 @@ export default function DigitalTwinMap({
         </div>
 
         {/* Right-hand side panel: Spatial Inspector & Emergency Road Rerouting */}
-        <aside className="w-80 shrink-0 overflow-y-auto border-l border-line bg-surface p-4 flex flex-col gap-5">
+        {/* Hidden on mobile/tablet — inspector shows inline via map click, rerouting visible in analytics panel on desktop sidebar */}
+        <aside className="hidden w-full flex-col border-t border-line bg-surface p-4 lg:flex lg:w-80 lg:border-l lg:shrink-0 lg:overflow-y-auto">
           {/* Spatial Inspector */}
           <AnimatePresence mode="wait">
             {selectedSite ? (
@@ -747,6 +783,51 @@ export default function DigitalTwinMap({
         isOpen={isPhotoModalOpen}
         onClose={() => setIsPhotoModalOpen(false)}
       />
+
+      {/* Mobile rankings sheet — shown below map on small screens */}
+      <div className="border-t border-line bg-surface lg:hidden">
+        <button
+          onClick={() => setShowMobileRankings((v) => !v)}
+          className="flex w-full items-center justify-between px-4 py-3 text-left [&:focus-visible]:outline [&:focus-visible]:outline-2 [&:focus-visible]:outline-accent/60"
+          aria-expanded={showMobileRankings}
+        >
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">Ranked sites</span>
+          <ChevronDown size={13} className={`text-muted transition-transform duration-150 ${showMobileRankings ? "rotate-180" : ""}`} />
+        </button>
+        <AnimatePresence>
+          {showMobileRankings && (
+            <motion.ul
+              initial={{ height: 0 }}
+              animate={{ height: "auto" }}
+              exit={{ height: 0 }}
+              transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
+              className="overflow-hidden"
+            >
+              {(rankedSites ?? []).slice(0, 6).map((site) => {
+                const riskColor = getRiskColor(site.risk.failureProbabilityPercent);
+                return (
+                  <li key={site.siteId}>
+                    <button
+                      onClick={() => { onSelectSite(site.siteId); setShowMobileRankings(false); }}
+                      className={`flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-surface-2 [&:focus-visible]:outline [&:focus-visible]:outline-2 [&:focus-visible]:outline-accent/60 ${
+                        selectedSite?.siteId === site.siteId ? "bg-surface-2" : ""
+                      }`}
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-[12px] font-medium text-heading">{site.name}</p>
+                        <p className="mt-0.5 truncate text-[10px] text-faint">{site.state} · {site.telemetry.rainfallLast24hMm}mm 24h</p>
+                      </div>
+                      <span className="shrink-0 font-mono text-[12px] tabular-nums" style={{ color: riskColor }}>
+                        {site.risk.failureProbabilityPercent}%
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </motion.ul>
+          )}
+        </AnimatePresence>
+      </div>
 
       <style>{`
         .maplibregl-popup-content {

@@ -73,19 +73,19 @@ export default function Header({
     <header className="relative z-20 shrink-0 border-b border-line bg-bg px-4 py-2.5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         {/* ---------------------------- Left side ---------------------------- */}
-        <div className="flex min-w-0 flex-wrap items-center gap-3">
+        <div className="min-w-0 flex flex-wrap items-center gap-3">
           <button
             onClick={onExitToLanding}
-            className="flex items-center gap-1.5 text-[11px] text-muted transition-colors hover:text-heading"
+            className="flex shrink-0 items-center gap-1.5 text-[11px] text-muted transition-colors hover:text-heading [&:focus-visible]:outline [&:focus-visible]:outline-2 [&:focus-visible]:outline-accent/60"
             title="Return to Public Landing Page"
           >
             <Home size={12} />
-            <span className="hidden sm:inline">Public view</span>
+            <span>Public view</span>
           </button>
 
           <span className="hidden h-4 w-[1px] bg-line sm:block" aria-hidden="true" />
 
-          <div className="leading-none">
+          <div className="min-w-0 leading-none">
             <h1 className="text-[12px] font-medium tracking-tight leading-tight text-heading">
               Landslide Command Center
             </h1>
@@ -102,11 +102,11 @@ export default function Header({
         </div>
 
         {/* ---------------------------- Right side ---------------------------- */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           <button
             onClick={onRefresh}
             disabled={isRefreshing}
-            className="flex items-center gap-1.5 border border-line px-2.5 py-1.5 text-[11px] text-muted transition-colors hover:border-text hover:text-heading disabled:opacity-50"
+            className="flex min-h-[36px] items-center gap-1.5 border border-line px-2.5 py-1.5 text-[11px] text-muted transition-colors hover:border-text hover:text-heading disabled:opacity-50 [&:focus-visible]:outline [&:focus-visible]:outline-2 [&:focus-visible]:outline-accent/60"
             title="Re-fetch live rainfall and elevation data"
           >
             <RefreshCw size={12} className={isRefreshing ? "animate-spin" : ""} />
@@ -120,7 +120,7 @@ export default function Header({
 
           {/* Regional score — plain figure, colour carries the meaning */}
           <div
-            className="flex items-center gap-2 border px-2.5 py-1"
+            className="flex shrink-0 items-center gap-2 border px-2.5 py-1"
             style={{ borderColor: scoreColor, backgroundColor: scoreBgColor }}
             title="Regional Global Risk Score"
           >
@@ -136,7 +136,7 @@ export default function Header({
             <button
               onClick={() => setShowLanguageMenu((open) => !open)}
               aria-expanded={showLanguageMenu}
-              className="flex items-center gap-1.5 border border-line px-2.5 py-1.5 text-[11px] text-text transition-colors hover:border-faint"
+              className="flex min-h-[36px] items-center gap-1.5 border border-line px-2.5 py-1.5 text-[11px] text-text transition-colors hover:border-faint [&:focus-visible]:outline [&:focus-visible]:outline-2 [&:focus-visible]:outline-accent/60"
             >
               <Languages size={12} />
               <span className="font-mono tabular-nums">{selectedLanguages.length}</span>
@@ -145,13 +145,17 @@ export default function Header({
             <AnimatePresence>
               {showLanguageMenu && (
                 <>
-                  <div className="fixed inset-0 z-10" onClick={() => setShowLanguageMenu(false)} aria-hidden="true" />
+                  <div
+                    className="fixed inset-0 z-10"
+                    onClick={() => setShowLanguageMenu(false)}
+                    aria-hidden="true"
+                  />
                   <motion.div
                     initial={{ opacity: 0, y: -4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
                     transition={{ duration: 0.14 }}
-                    className="absolute right-0 z-20 mt-2 w-48 border border-line bg-surface py-1"
+                    className="absolute right-0 z-20 mt-2 w-48 border border-line bg-surface py-1 [&:focus-visible]:outline [&:focus-visible]:outline-2 [&:focus-visible]:outline-accent/60"
                     role="menu"
                   >
                     <p className="px-3 pb-1.5 pt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-faint">
@@ -162,11 +166,14 @@ export default function Header({
                       return (
                         <div
                           key={language}
-                          className={`flex items-center gap-2 px-3 py-1.5 text-[11px] transition-colors ${
+                          className={`flex cursor-pointer items-center gap-2 px-3 py-2 text-[11px] transition-colors ${
                             isSelected
                               ? "border-accent bg-accent/10 text-accent"
                               : "border-transparent text-muted hover:bg-surface-2 hover:text-text"
                           }`}
+                          role="menuitemcheckbox"
+                          aria-checked={isSelected}
+                          onClick={() => toggleLanguage(language)}
                         >
                           <span
                             className={`h-2.5 w-2.5 shrink-0 items-center justify-center rounded-sm border ${
@@ -190,11 +197,10 @@ export default function Header({
 
           <button
             onClick={() => onTriggerWarning(selectedLanguages)}
-            className="flex items-center gap-1.5 bg-critical px-3 py-1.5 text-[11px] font-medium text-bg transition-colors hover:brightness-110"
+            className="flex min-h-[36px] items-center gap-1.5 bg-critical px-3 py-1.5 text-[11px] font-medium text-bg transition-colors hover:brightness-110 [&:focus-visible]:outline [&:focus-visible]:outline-2 [&:focus-visible]:outline-offset-2 [&:focus-visible]:outline-critical"
           >
             <Siren size={12} />
-            <span className="hidden sm:inline">Warning blast</span>
-            <span className="sm:hidden">Blast</span>
+            <span>Warning blast</span>
           </button>
         </div>
       </div>

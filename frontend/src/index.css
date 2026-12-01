@@ -34,6 +34,8 @@ h1, h2, h3, h4, h5 {
 ::-webkit-scrollbar-track { background: var(--c-bg); }
 ::-webkit-scrollbar-thumb { background: var(--c-line); border-radius: 0; }
 ::-webkit-scrollbar-thumb:hover { background: var(--c-line-soft); }
+/* Firefox: native scrollbar styling with same palette */
+html { scrollbar-width: thin; scrollbar-color: var(--c-line) var(--c-bg); }
 
 /* Visible keyboard focus everywhere (accessibility) */
 :focus-visible {
@@ -136,5 +138,14 @@ h1, h2, h3, h4, h5 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Touch-target baseline: WCAG AA minimum of 44×44 px for coarse-pointer devices */
+@media (pointer: coarse) {
+  button, [role="menuitem"], [role="menuitemcheckbox"],
+  select, input[type="submit"], input[type="button"] {
+    min-height: 44px;
+    padding-block: 6px;
   }
 }
