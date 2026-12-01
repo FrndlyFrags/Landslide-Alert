@@ -11,7 +11,7 @@ import { useState, useRef, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Bot, User, Send, Minimize2, Languages,
-  Sparkles, MessageCircle, ShieldAlert, X,
+  MessageCircle, ShieldAlert, X,
 } from "lucide-react";
 import { getRainStatus } from "../utils/colorUtils";
 import { SAFE_ZONES } from "../data/safetyData";
@@ -283,9 +283,7 @@ export default function CopilotCenter({ rankedSites }) {
               <Bot size={15} />
             </span>
             <span className="copilot-label flex min-w-0 flex-col leading-tight">
-              <span className="flex items-center gap-1.5 text-[12px] font-medium text-heading">
-                AI Copilot <Sparkles size={11} className="text-accent" />
-              </span>
+              <span className="text-[12px] font-medium text-heading">AI Disaster Center</span>
               <span className="text-[10px] text-muted">Alerts, issues &amp; reports</span>
             </span>
           </motion.button>

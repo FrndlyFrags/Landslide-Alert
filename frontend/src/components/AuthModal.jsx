@@ -32,7 +32,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
     if (cleanPass === "admin123" || cleanPass === "admin") {
       onLoginSuccess();
     } else {
-      setErrorMsg("Incorrect admin passcode. Authorized passcode is required to access command stats.");
+      setErrorMsg("Incorrect passcode. Please use the authorised code for your role.");
     }
   }
 
@@ -127,7 +127,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
                 type="password"
                 value={passcode}
                 onChange={(e) => setPasscode(e.target.value)}
-                placeholder="Enter passcode (e.g. admin123)"
+                placeholder="Enter passcode"
                 className="w-full border border-line bg-bg px-3.5 py-2.5 font-mono text-[11.5px] text-text placeholder:text-faint focus:border-accent/60 focus:outline-none"
               />
               {errorMsg && (
@@ -136,8 +136,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
                 </p>
               )}
               <p className="mt-1 text-[10.5px] text-faint">
-                Authorized passcode:{" "}
-                <code className="font-mono font-medium text-accent">admin123</code>
+                Enter the authorised passcode issued to your role.
               </p>
             </div>
 

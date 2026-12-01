@@ -115,9 +115,9 @@ export function FieldPhotoModal({ isOpen, onClose }) {
             </div>
             <button
               onClick={() => setIsOffline((current) => !current)}
-              className="font-mono text-[9px] uppercase tracking-[0.12em] text-faint underline underline-offset-2 transition-colors hover:text-accent"
+              className="font-mono text-[9px] uppercase tracking-[0.12em] text-faint underline underline-offset-2 transition-colors hover:text-accent [&:focus-visible]:outline [&:focus-visible]:outline-2 [&:focus-visible]:outline-accent/60"
             >
-              Toggle
+              Toggle connection status
             </button>
           </div>
 

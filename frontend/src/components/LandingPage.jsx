@@ -29,10 +29,6 @@ function useReveal() {
         };
 }
 
-function Label({ children }) {
-  return <p className="eyebrow">{children}</p>;
-}
-
 export default function LandingPage({ rankedSites, onOpenAdminAuth }) {
   const sites = rankedSites ?? [];
   const topSites = sites.slice(0, 6);
@@ -104,7 +100,9 @@ export default function LandingPage({ rankedSites, onOpenAdminAuth }) {
         <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           <motion.div initial={false} animate={{ opacity: 1 }}>
             <motion.div {...reveal(0)}>
-              <Label>Early warning · 12 monitored corridors</Label>
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-faint">
+                Early warning · 12 monitored corridors
+              </p>
             </motion.div>
 
             <motion.h1
@@ -149,7 +147,7 @@ export default function LandingPage({ rankedSites, onOpenAdminAuth }) {
             aria-label="Regional snapshot"
           >
             <div className="flex items-center justify-between border-b border-line pb-3">
-              <span className="eyebrow">Regional snapshot</span>
+              <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-faint">Live</span>
               <span className="flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-faint">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent animate-live-pulse motion-reduce:animate-none" />
                 Live
@@ -250,9 +248,8 @@ export default function LandingPage({ rankedSites, onOpenAdminAuth }) {
         <div className="mx-auto max-w-6xl">
           <motion.div {...reveal(0)} className="grid gap-8 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
             <div>
-              <Label>How the warning is built</Label>
-              <h2 className="display-heading mt-4 text-[30px] leading-tight text-heading sm:text-[38px]">
-                Four signals, one honest risk figure.
+              <h2 className="display-heading mt-0 text-[30px] leading-tight text-heading sm:text-[38px]">
+                How the warning is built: four signals, one honest risk figure.
               </h2>
             </div>
             <p className="max-w-xl text-[13.5px] leading-relaxed text-muted md:pt-9">
@@ -320,7 +317,6 @@ export default function LandingPage({ rankedSites, onOpenAdminAuth }) {
         <div className="mx-auto max-w-6xl">
           <motion.div {...reveal(0)} className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <Label>Live corridors</Label>
               <h2 className="display-heading mt-4 text-[30px] leading-tight text-heading sm:text-[38px]">
                 Public weather and risk status.
               </h2>
@@ -385,9 +381,8 @@ export default function LandingPage({ rankedSites, onOpenAdminAuth }) {
         <div className="mx-auto max-w-6xl">
           <motion.div {...reveal(0)} className="grid gap-8 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
             <div>
-              <Label>Citizen safety</Label>
-              <h2 className="display-heading mt-4 text-[30px] leading-tight text-heading sm:text-[38px]">
-                If the ground starts to move.
+              <h2 className="display-heading mt-0 text-[30px] leading-tight text-heading sm:text-[38px]">
+                Citizen safety: if the ground starts to move.
               </h2>
             </div>
             <p className="flex items-start gap-2.5 text-[12.5px] leading-relaxed text-muted md:pt-10">
@@ -460,7 +455,9 @@ export default function LandingPage({ rankedSites, onOpenAdminAuth }) {
       <section className="hairline px-6 py-12">
         <div className="mx-auto flex max-w-6xl flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="eyebrow">Operator access</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
+              Operator access
+            </p>
             <p className="mt-2 max-w-xl text-[12.5px] leading-relaxed text-muted">
               District control rooms and emergency administrators sign in with their
               passcode to open the live command dashboard.

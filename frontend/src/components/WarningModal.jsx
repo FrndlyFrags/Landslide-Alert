@@ -72,9 +72,10 @@ export default function WarningModal({ isOpen, onClose, siteName, languages }) {
 
             <button
               onClick={onClose}
-              className="mt-4 w-full border border-line py-2 text-[11px] font-medium text-text transition-colors hover:border-faint"
+              aria-label="Dismiss warning"
+              className="mt-4 w-full border border-line py-2.5 text-[11px] font-medium text-text transition-colors hover:border-faint [&:focus-visible]:outline [&:focus-visible]:outline-2 [&:focus-visible]:outline-accent/60"
             >
-              Close
+              Dismiss confirmation
             </button>
           </motion.div>
         </motion.div>
