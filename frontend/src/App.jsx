@@ -5,11 +5,11 @@
 //       localStorage. Renders either the public LandingPage or the
 //       authenticated AdminShell + dashboard layout.
 // -----------------------------------------------------------------------
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Radio } from "lucide-react";
+import { Radio, Loader2 } from "lucide-react";
 import Header from "./components/Header";
-import DigitalTwinMap from "./components/DigitalTwinMap";
+const DigitalTwinMap = lazy(() => import("./components/DigitalTwinMap"));
 import AnalyticsPanel from "./components/AnalyticsPanel";
 import CopilotCenter from "./components/CopilotCenter";
 import WarningModal from "./components/WarningModal";
@@ -215,14 +215,20 @@ export default function App() {
                     transition={{ delay: 0.05 }}
                     className="flex-1 min-w-0 h-full"
                   >
-                    <DigitalTwinMap
-                      rankedSites={rankedSites}
-                      activeLayers={activeLayers}
-                      onToggleLayer={toggleLayer}
-                      selectedSite={selectedSite}
-                      onSelectSite={setSelectedSiteId}
-                      onOpenTerrainView={setTerrainViewSite}
-                    />
+                    <Suspense fallback={
+                      <div className="flex h-full items-center justify-center bg-bg">
+                        <Loader2 size={24} className="animate-spin text-cool" />
+                      </div>
+                    }>
+                      <DigitalTwinMap
+                        rankedSites={rankedSites}
+                        activeLayers={activeLayers}
+                        onToggleLayer={toggleLayer}
+                        selectedSite={selectedSite}
+                        onSelectSite={setSelectedSiteId}
+                        onOpenTerrainView={setTerrainViewSite}
+                      />
+                    </Suspense>
                   </motion.div>
                 </main>
               </AdminShell>

@@ -17,4 +17,17 @@ export default defineConfig({
       },
     },
   },
+  build: {
+    // Keep the heaviest libs isolated so they only download on first use
+    // (dashboard/admin view), not on the public landing page.
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom', 'framer-motion'],
+          maps: ['maplibre-gl'],
+          charts: ['recharts'],
+        },
+      },
+    },
+  },
 });
