@@ -56,7 +56,7 @@ export default function LandingPage({ rankedSites, onOpenAdminAuth }) {
         <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6" aria-label="Main">
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" })}
-            className="flex items-center gap-3 text-left"
+            className="flex items-center gap-3 text-left [&:focus-visible]:outline [&:focus-visible]:outline-2 [&:focus-visible]:outline-accent/60"
             aria-label="Back to top"
           >
             <span className="flex h-7 w-7 items-center justify-center border border-line-soft text-accent">
@@ -81,7 +81,7 @@ export default function LandingPage({ rankedSites, onOpenAdminAuth }) {
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="text-[12px] text-muted transition-colors hover:text-heading"
+                className="text-[12px] text-muted transition-colors hover:text-heading [&:focus-visible]:outline [&:focus-visible]:outline-2 [&:focus-visible]:outline-accent/60"
               >
                 {item.label}
               </button>
@@ -125,14 +125,14 @@ export default function LandingPage({ rankedSites, onOpenAdminAuth }) {
             <motion.div {...reveal(0.15)} className="mt-9 flex flex-wrap items-center gap-5">
               <button
                 onClick={() => scrollToSection("corridors")}
-                className="group inline-flex items-center gap-2.5 border border-heading bg-heading px-5 py-2.5 text-[12px] font-medium text-bg transition-colors hover:bg-white"
+                className="group inline-flex items-center gap-2.5 border border-heading bg-heading px-5 py-2.5 text-[12px] font-medium text-bg transition-colors hover:bg-white [&:focus-visible]:outline [&:focus-visible]:outline-2 [&:focus-visible]:outline-accent/60"
               >
                 View corridor status
                 <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
               </button>
               <button
                 onClick={() => scrollToSection("method")}
-                className="group inline-flex items-center gap-2 text-[12px] text-muted transition-colors hover:text-heading"
+                className="group inline-flex items-center gap-2 text-[12px] text-muted transition-colors hover:text-heading [&:focus-visible]:outline [&:focus-visible]:outline-2 [&:focus-visible]:outline-accent/60"
               >
                 How the warning is built
                 <ArrowUpRight size={13} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -465,7 +465,7 @@ export default function LandingPage({ rankedSites, onOpenAdminAuth }) {
           </div>
           <button
             onClick={onOpenAdminAuth}
-            className="group inline-flex shrink-0 items-center gap-2.5 border border-line px-5 py-2.5 text-[12px] font-medium text-text transition-colors hover:border-faint hover:text-heading"
+            className="group inline-flex shrink-0 items-center gap-2.5 border border-line px-5 py-2.5 text-[12px] font-medium text-text transition-colors hover:border-faint hover:text-heading [&:focus-visible]:outline [&:focus-visible]:outline-2 [&:focus-visible]:outline-accent/60"
           >
             <Lock size={13} className="text-faint transition-colors group-hover:text-accent" />
             Operator sign-in

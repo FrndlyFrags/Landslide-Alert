@@ -317,7 +317,7 @@ export default function CopilotCenter({ rankedSites }) {
 
               <button
                 onClick={() => setIsOpen(false)}
-                className="rounded-sm p-1.5 text-faint hover:bg-surface-2 hover:text-text transition-colors"
+                className="rounded-sm p-1.5 min-h-[36px] min-w-[36px] flex items-center justify-center text-faint hover:bg-surface-2 hover:text-text transition-colors [&:focus-visible]:outline [&:focus-visible]:outline-2 [&:focus-visible]:outline-accent/60"
                 aria-label="Minimize chat"
               >
                 <Minimize2 size={15} />
@@ -329,7 +329,7 @@ export default function CopilotCenter({ rankedSites }) {
               <button
                 onClick={() => setActiveTab("chat")}
                 aria-pressed={activeTab === "chat"}
-                className={`flex flex-1 items-center justify-center gap-1.5 py-2 transition-colors ${
+                className={`flex flex-1 items-center justify-center gap-1.5 py-2 transition-colors [&:focus-visible]:outline [&:focus-visible]:outline-2 [&:focus-visible]:outline-accent/60 ${
                   activeTab === "chat"
                     ? "border-b-2 border-accent text-accent bg-accent/5"
                     : "text-muted hover:text-text"
@@ -341,7 +341,7 @@ export default function CopilotCenter({ rankedSites }) {
               <button
                 onClick={() => setActiveTab("broadcast")}
                 aria-pressed={activeTab === "broadcast"}
-                className={`flex flex-1 items-center justify-center gap-1.5 py-2 transition-colors ${
+                className={`flex flex-1 items-center justify-center gap-1.5 py-2 transition-colors [&:focus-visible]:outline [&:focus-visible]:outline-2 [&:focus-visible]:outline-accent/60 ${
                   activeTab === "broadcast"
                     ? "border-b-2 border-accent text-accent bg-accent/5"
                     : "text-muted hover:text-text"
@@ -427,7 +427,7 @@ export default function CopilotCenter({ rankedSites }) {
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="flex items-center gap-1 bg-heading px-3 py-2 text-[11px] font-medium text-bg transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-50 rounded-sm"
+                    className="flex items-center gap-1 bg-heading px-3 py-2 text-[11px] font-medium text-bg transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-50 rounded-sm [&:focus-visible]:outline [&:focus-visible]:outline-2 [&:focus-visible]:outline-accent/60"
                     aria-label="Send message"
                   >
                     <Send size={12} />
@@ -452,7 +452,7 @@ export default function CopilotCenter({ rankedSites }) {
                       key={language}
                       onClick={() => toggleBroadcastLanguage(language)}
                       aria-pressed={broadcastLanguages.includes(language)}
-                      className={`border px-2.5 py-1 text-[10px] transition-colors rounded-sm ${
+                      className={`border px-2.5 py-1 text-[10px] transition-colors rounded-sm [&:focus-visible]:outline [&:focus-visible]:outline-2 [&:focus-visible]:outline-accent/60 ${
                         broadcastLanguages.includes(language)
                           ? "border-accent/50 bg-accent/15 font-medium text-accent"
                           : "border-line text-faint hover:border-faint"

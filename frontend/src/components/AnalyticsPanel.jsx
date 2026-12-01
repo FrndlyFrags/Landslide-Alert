@@ -85,7 +85,7 @@ export default function AnalyticsPanel({ rankedSites, selectedSite, onSelectSite
               <li key={site.siteId} className="border-b border-line-soft pb-3 transition-colors">
                 <button
                   onClick={() => onSelectSite(site.siteId)}
-                  className={`flex w-full items-center justify-between gap-2 pl-2.5 pr-1 text-left transition-colors ${
+                  className={`flex w-full items-center justify-between gap-2 pl-2.5 pr-1 text-left min-h-[44px] transition-colors [&:focus-visible]:outline [&:focus-visible]:outline-2 [&:focus-visible]:outline-accent/60 ${
                     isSelected ? "border-accent bg-surface" : "hover:bg-surface/60"
                   }`}
                 >

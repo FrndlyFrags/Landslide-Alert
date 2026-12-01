@@ -58,7 +58,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
           <button
             onClick={onClose}
             aria-label="Close login"
-            className="absolute top-4 right-4 text-faint transition-colors hover:text-text"
+            className="absolute top-4 right-4 min-h-[36px] min-w-[36px] flex items-center justify-center text-faint transition-colors hover:text-text [&:focus-visible]:outline [&:focus-visible]:outline-2 [&:focus-visible]:outline-accent/60"
           >
             <X size={18} />
           </button>
@@ -100,7 +100,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
                       key={role.id}
                       onClick={() => setSelectedRole(role.id)}
                       aria-pressed={isSelected}
-                      className={`flex w-full items-center gap-3 border-l py-2.5 pl-2.5 pr-1 text-left text-[11.5px] transition-colors ${
+                      className={`flex w-full items-center gap-3 border-l min-h-[44px] py-2.5 pl-2.5 pr-1 text-left text-[11.5px] transition-colors [&:focus-visible]:outline [&:focus-visible]:outline-2 [&:focus-visible]:outline-accent/60 ${
                         isSelected
                           ? "border-accent bg-surface-2/70 font-medium text-text"
                           : "border-transparent text-muted hover:border-faint hover:text-text"
@@ -143,7 +143,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
             {/* Button */}
             <button
               type="submit"
-              className="group flex w-full items-center justify-center gap-2 border border-heading bg-heading px-4 py-2.5 text-[11.5px] font-medium text-bg transition-colors hover:bg-white active:brightness-95"
+              className="group flex w-full items-center justify-center gap-2 border border-heading bg-heading px-4 py-2.5 text-[11.5px] font-medium text-bg transition-colors hover:bg-white active:brightness-95 [&:focus-visible]:outline [&:focus-visible]:outline-2 [&:focus-visible]:outline-accent/60"
             >
               <span>Authenticate &amp; open command center</span>
               <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />

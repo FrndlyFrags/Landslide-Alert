@@ -21,7 +21,7 @@
   --c-heading: #F8FAFC;   --c-heading-rgb: 248 250 252;
   --c-text:    #CBD5E1;   --c-text-rgb:    203 213 225;
   --c-muted:   #94A3B8;   --c-muted-rgb:   148 163 184;
-  --c-faint:   #64748B;   --c-faint-rgb:   100 116 139;
+  --c-faint:   #78889B;   --c-faint-rgb:   120 136 155;
 
   /* --- Accent — Electric Sky Blue (CTAs, active tabs, selection only) --- */
   --c-accent:        #38BDF8;  --c-accent-rgb:  56 189 248;
