@@ -509,12 +509,12 @@ function fireBlast() {
     willChange: "transform, autoAlpha"
   });
 
-  tl.onComplete(() => {
+  tl.call(() => {
     // Remove will-change after blast completes
     gsap.set(['.trigger-button', '.blast-ring', '.map-container', '.warning-toast', '.pulse-ring'], {
       willChange: "auto"
     });
-  });
+  }, [], null, 4.5); // execute at time ~4.5s
 
   // Label definitions
   tl.addLabel("start", 0)

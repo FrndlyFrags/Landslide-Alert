@@ -13,12 +13,13 @@ const DigitalTwinMap = lazy(() => import("./components/DigitalTwinMap"));
 import AnalyticsPanel from "./components/AnalyticsPanel";
 import CopilotCenter from "./components/CopilotCenter";
 import WarningModal from "./components/WarningModal";
+import WarningBlastModal from "./components/WarningBlastModal";
 import TerrainEscapeModal from "./components/TerrainEscapeModal";
 import LandingPage from "./components/LandingPage";
 import AuthModal from "./components/AuthModal";
 import AdminShell from "./components/AdminShell";
 import ErrorBoundary from "./components/ErrorBoundary";
-import { buildRankedSiteList, buildRankedSiteListLive, calculateRegionalScore } from "./data/mockData";
+import { buildRankedSiteList, buildRankedSiteListLive, calculateRegionalScore, NER_MONITORING_SITES } from "./data/mockData";
 import { fireBlast } from "./motion";
 import { API_BASE_URL } from "./env";
 
@@ -91,7 +92,14 @@ export default function App() {
   const [lastUpdated, setLastUpdated] = useState(null);
   const [selectedSiteId, setSelectedSiteId] = useState(null);
   const [activeLayers, setActiveLayers] = useState(DEFAULT_ACTIVE_LAYERS);
-  const [warningModal, setWarningModal] = useState({ isOpen: false, siteName: "", languages: [], status: null });
+  const [warningModal, setWarningModal] = useState({
+    isOpen: false,
+    siteName: "",
+    languages: [],
+    status: null,
+    translatedMessages: null,
+  });
+  const [blastModalOpen, setBlastModalOpen] = useState(false);
   const [isBlowing, setIsBlowing] = useState(false);
   const [terrainViewSite, setTerrainViewSite] = useState(null);
 
@@ -135,10 +143,12 @@ export default function App() {
   }
 
   async function handleTriggerWarning(selectedLanguages) {
-    const siteId = rankedSites?.[0]?.siteId ?? selectedSiteId;
-    if (!siteId) return;
+    // Open blast configuration modal instead of immediate trigger
+    setBlastModalOpen(true);
+  }
 
-    // Play GSAP blast animation immediately for feedback
+  async function handleBlastSubmit({ site_id, languages, message_english }) {
+    const siteId = site_id;
     setIsBlowing(true);
     fireBlast();
 
@@ -148,28 +158,31 @@ export default function App() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           site_id: siteId,
-          message_english: "LANDSLIDE WARNING: Please move to higher ground immediately.",
-          languages: selectedLanguages,
+          message_english,
+          languages,
         }),
       });
 
       if (!res.ok) throw new Error("Blast failed");
       const data = await res.json();
 
+      setBlastModalOpen(false);
       setWarningModal({
         isOpen: true,
         siteName: data.site,
-        languages: selectedLanguages,
+        languages,
         status: data.status,
+        translatedMessages: data.translated_messages,
       });
     } catch (err) {
       console.error("Warning blast failed:", err);
-      // Still show modal so user isn't stuck — optimistic feedback already given via animation
+      setBlastModalOpen(false);
       setWarningModal({
         isOpen: true,
-        siteName: rankedSites?.[0]?.name ?? "the affected region",
-        languages: selectedLanguages,
+        siteName: NER_MONITORING_SITES.find((s) => s.siteId === siteId)?.name ?? "the affected region",
+        languages,
         status: "failed",
+        translatedMessages: null,
       });
     } finally {
       setIsBlowing(false);
@@ -285,10 +298,18 @@ export default function App() {
         </>
       )}
 
+      <WarningBlastModal
+        isOpen={blastModalOpen}
+        onClose={() => setBlastModalOpen(false)}
+        onSubmit={handleBlastSubmit}
+      />
+
       <WarningModal
         isOpen={warningModal.isOpen}
         siteName={warningModal.siteName}
         languages={warningModal.languages}
+        status={warningModal.status}
+        translatedMessages={warningModal.translatedMessages}
         onClose={() => setWarningModal((current) => ({ ...current, isOpen: false }))}
       />
 
