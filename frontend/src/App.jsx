@@ -19,6 +19,8 @@ import AuthModal from "./components/AuthModal";
 import AdminShell from "./components/AdminShell";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { buildRankedSiteList, buildRankedSiteListLive, calculateRegionalScore } from "./data/mockData";
+import { fireBlast } from "./motion";
+import { API_BASE_URL } from "./env";
 
 const BOOT_SEQUENCE_STEPS = [
   "Connecting to IMD-class weather feed...",
@@ -89,7 +91,8 @@ export default function App() {
   const [lastUpdated, setLastUpdated] = useState(null);
   const [selectedSiteId, setSelectedSiteId] = useState(null);
   const [activeLayers, setActiveLayers] = useState(DEFAULT_ACTIVE_LAYERS);
-  const [warningModal, setWarningModal] = useState({ isOpen: false, siteName: "", languages: [] });
+  const [warningModal, setWarningModal] = useState({ isOpen: false, siteName: "", languages: [], status: null });
+  const [isBlowing, setIsBlowing] = useState(false);
   const [terrainViewSite, setTerrainViewSite] = useState(null);
 
   useEffect(() => {
@@ -131,13 +134,46 @@ export default function App() {
     );
   }
 
-  function handleTriggerWarning(selectedLanguages) {
-    const mostUrgentSite = rankedSites?.[0];
-    setWarningModal({
-      isOpen: true,
-      siteName: mostUrgentSite?.name ?? "the affected region",
-      languages: selectedLanguages,
-    });
+  async function handleTriggerWarning(selectedLanguages) {
+    const siteId = rankedSites?.[0]?.siteId ?? selectedSiteId;
+    if (!siteId) return;
+
+    // Play GSAP blast animation immediately for feedback
+    setIsBlowing(true);
+    fireBlast();
+
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/trigger-warning`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          site_id: siteId,
+          message_english: "LANDSLIDE WARNING: Please move to higher ground immediately.",
+          languages: selectedLanguages,
+        }),
+      });
+
+      if (!res.ok) throw new Error("Blast failed");
+      const data = await res.json();
+
+      setWarningModal({
+        isOpen: true,
+        siteName: data.site,
+        languages: selectedLanguages,
+        status: data.status,
+      });
+    } catch (err) {
+      console.error("Warning blast failed:", err);
+      // Still show modal so user isn't stuck — optimistic feedback already given via animation
+      setWarningModal({
+        isOpen: true,
+        siteName: rankedSites?.[0]?.name ?? "the affected region",
+        languages: selectedLanguages,
+        status: "failed",
+      });
+    } finally {
+      setIsBlowing(false);
+    }
   }
 
   function handleOpenAdminPortal() {
