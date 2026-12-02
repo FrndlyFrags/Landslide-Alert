@@ -1,14 +1,11 @@
-name: Deploy to GitHub Pages
+# Deploy frontend to GitHub Pages
+# Builds the React/Vite app and pushes to gh-pages branch
+# GitHub URL: https://frndlyfrags.github.io/landslide-alert
+name: Deploy Frontend to GitHub Pages
 
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
-
-# GITHUB_TOKEN defaults to read-only on many repos; pushing the gh-pages
-# branch requires explicit write access to repository contents.
-permissions:
-  contents: write
+    branches: [ main ]
 
 jobs:
   build-and-deploy:
@@ -16,10 +13,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Set up Node
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -27,11 +22,13 @@ jobs:
       - name: Install dependencies
         run: cd frontend && npm ci
 
-      - name: Build app
+      - name: Build frontend
         run: cd frontend && npm run build
 
       - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
+        uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./frontend/dist
+          publish_branch: gh-pages
+          force_orphan: true
