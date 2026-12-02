@@ -1,11 +1,15 @@
 # Deploy frontend to GitHub Pages
-# Builds the React/Vite app and pushes to gh-pages branch
-# GitHub URL: https://frndlyfrags.github.io/landslide-alert
+# Builds the React/Vite app and publishes to gh-pages branch
 name: Deploy Frontend to GitHub Pages
 
 on:
   push:
     branches: [ main ]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
 
 jobs:
   build-and-deploy:
