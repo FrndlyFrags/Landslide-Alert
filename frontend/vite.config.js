@@ -9,7 +9,7 @@ import react from "@vitejs/plugin-react";
 // Why: GitHub Pages needs explicit base path so assets resolve correctly under /repo-name/
 export default defineConfig({
   // Base path for GitHub Pages user/org site: https://frndlyfrags.github.io/Landslide-Alert/
-  base: "/Landslide-Alert/",
+  base: "/",
   plugins: [react()],
   server: {
     port: 5173,
