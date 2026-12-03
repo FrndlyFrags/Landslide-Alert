@@ -28,7 +28,6 @@ export default defineConfig({
         manualChunks: {
           vendor: ['react', 'react-dom', 'framer-motion'],
           maps: ['maplibre-gl'],
-          charts: ['recharts'],
         },
       },
     },
